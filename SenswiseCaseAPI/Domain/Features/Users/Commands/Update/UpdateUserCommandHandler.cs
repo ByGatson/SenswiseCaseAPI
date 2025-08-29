@@ -2,7 +2,6 @@
 using FluentValidation;
 using MediatR;
 using SenswiseCaseAPI.Domain.Entities;
-using SenswiseCaseAPI.Infrastructure.Database.Repositories;
 using SenswiseCaseAPI.Infrastructure.Database.UnitOfWork;
 
 namespace SenswiseCaseAPI.Domain.Features.Users.Commands.Update
@@ -12,11 +11,9 @@ namespace SenswiseCaseAPI.Domain.Features.Users.Commands.Update
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IValidator<UpdateUserCommand> _validator;
-        private readonly IUserRepository _userRepository;
-        public UpdateUserCommandHandler(IUnitOfWork unitOfWork, IUserRepository userRepository, IValidator<UpdateUserCommand> validator, IMapper mapper)
+        public UpdateUserCommandHandler(IUnitOfWork unitOfWork, IValidator<UpdateUserCommand> validator, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _userRepository = userRepository;
             _validator = validator;
             _mapper = mapper;
         }
@@ -24,8 +21,8 @@ namespace SenswiseCaseAPI.Domain.Features.Users.Commands.Update
         {
             await _validator.ValidateAndThrowAsync(request, cancellationToken);
             var userEntity = _mapper.Map<User>(request);
-            _userRepository.Update(userEntity);
-            var response = await _unitOfWork.SaveChangesAsync();
+            _unitOfWork.UserRepository.Update(userEntity);
+            var response = await _unitOfWork.SaveChangesAsync(cancellationToken);
             return response > 0;
         }
     }

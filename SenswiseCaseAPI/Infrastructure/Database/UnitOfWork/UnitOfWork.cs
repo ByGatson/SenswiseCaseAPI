@@ -1,21 +1,20 @@
 ﻿using SenswiseCaseAPI.Infrastructure.Database.Context;
+using SenswiseCaseAPI.Infrastructure.Database.Repositories;
 
 namespace SenswiseCaseAPI.Infrastructure.Database.UnitOfWork
 {
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly UserDbContext _context;
+        public IUserRepository UserRepository { get; }
+        public UserDbContext Context { get; }
 
-        public UnitOfWork(UserDbContext context)
+        public UnitOfWork(UserDbContext context, IUserRepository userRepository)
         {
-            _context = context;
+            UserRepository = userRepository;
+            Context = context;
         }
 
-        public UserDbContext Context { get => _context; }
-        public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
-        public void Dispose()
-        {
-            _context.Dispose();
-        }
+        public void Dispose() => Context.Dispose();
+        public async Task<int> SaveChangesAsync(CancellationToken cancellationToken) => await Context.SaveChangesAsync(cancellationToken);
     }
 }

@@ -17,6 +17,7 @@ namespace SenswiseCaseAPI.Controllers
         {
             _mediatR = mediatR;
         }
+
         [HttpGet]
         [Route("all")]
         public async Task<IActionResult> GetAll()

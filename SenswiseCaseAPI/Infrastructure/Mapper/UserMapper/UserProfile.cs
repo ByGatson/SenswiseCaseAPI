@@ -12,7 +12,7 @@ namespace SenswiseCaseAPI.Infrastructure.Mapper.UserMapper
         {
             CreateMap<CreateUserCommand, User>();
             CreateMap<UpdateUserCommand, User>();
-            CreateMap<User, UserDto>();
+            CreateMap<User, UserDto>().ForMember(dest => dest.FullName, opt => opt.MapFrom(src => $"{src.FirstName} {src.LastName}"));
         }
     }
 }

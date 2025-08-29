@@ -10,7 +10,6 @@ namespace SenswiseCaseAPI.Domain.Validation.UserValidator
             RuleFor(x => x.FirstName).NotEmpty().MinimumLength(3);
             RuleFor(x => x.LastName).NotEmpty().MinimumLength(3);
             RuleFor(x => x.Email).NotEmpty().EmailAddress();
-
         }
     }
 }

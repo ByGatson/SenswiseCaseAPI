@@ -1,5 +1,5 @@
 ﻿using SenswiseCaseAPI.Domain.Entities;
-using SenswiseCaseAPI.Infrastructure.Database.Repositories.Interface;
+using SenswiseCaseAPI.Infrastructure.Database.Repositories.Common;
 
 namespace SenswiseCaseAPI.Infrastructure.Database.Repositories
 {
