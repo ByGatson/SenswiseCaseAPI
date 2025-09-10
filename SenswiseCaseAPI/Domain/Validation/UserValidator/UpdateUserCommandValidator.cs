@@ -7,6 +7,7 @@ namespace SenswiseCaseAPI.Domain.Validation.UserValidator
     {
         public UpdateUserCommandValidator()
         {
+            RuleFor(x => x.Id).NotEmpty();
             RuleFor(x => x.FirstName).NotEmpty().MinimumLength(3);
             RuleFor(x => x.LastName).NotEmpty().MinimumLength(3);
             RuleFor(x => x.Email).NotEmpty().EmailAddress();

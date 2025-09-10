@@ -27,7 +27,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddAutoMapper(typeof(UserProfile));
 builder.Services.AddScoped<IValidator<CreateUserCommand>, CreateUserCommandValidator>();
 builder.Services.AddScoped<IValidator<UpdateUserCommand>, UpdateUserCommandValidator>();
-
+builder.Services.AddMemoryCache();
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandler>();
